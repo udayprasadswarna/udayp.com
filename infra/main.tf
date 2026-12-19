@@ -269,7 +269,7 @@ data "aws_iam_policy_document" "gha_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      values   = ["repo:${var.github_repo}:ref:refs/heads/main", "repo:udayprasadswarna@257605436/udayp.com@1502688767:ref:refs/heads/main"]
     }
   }
 }
