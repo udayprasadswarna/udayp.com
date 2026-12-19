@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uday Prasad Swarna | DevOps &amp; Cloud Engineer</title>
+<meta name="claude:search" content="A personal portfolio website for a DevOps and Cloud Engineer. Visitors scroll through a hero with an animated terminal, project cards, a work-history timeline, grouped skills and contact links. Clean white layout with blue accents and subtle scroll animations, like a developer résumé site.">
+<meta name="description" content="Uday Prasad Swarna, DevOps and Cloud Engineer. CI/CD, infrastructure as code, AWS, Linux, and database reliability.">
+<meta property="og:title" content="Uday Prasad Swarna | DevOps & Cloud Engineer">
+<meta property="og:description" content="CI/CD, infrastructure as code, AWS, Linux and database reliability.">
+<meta property="og:url" content="https://udayp.com">
+<link rel="canonical" href="https://udayp.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' fill='%2338bdf8' text-anchor='middle'%3EUP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f6f8fb; --ink:#0f172a; --muted:#5b6476; --line:#e6eaf0;
+    --accent:#2563eb; --accent-2:#06b6d4; --term:#0b1220; --term-ink:#cbd5e1;
+    --radius:16px; --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:.93rem;color:var(--muted)}
+  .links a{position:relative;transition:color .2s}
+  .links a:hover{color:var(--ink)}
+  .links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:width .25s}
+  .links a:hover::after{width:100%}
+  @media(max-width:720px){.links{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:96px 0 72px;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+  .blob.b1{width:420px;height:420px;background:#93c5fd;top:-120px;right:-80px}
+  .blob.b2{width:340px;height:340px;background:#a5f3fc;bottom:-140px;left:-100px;animation-delay:-6s}
+  @keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--accent);background:#eff6ff;border:1px solid #dbeafe;padding:6px 12px;border-radius:999px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  h1{font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:20px 0 16px}
+  .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:560px}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(15,23,42,.45)}
+  .btn.ghost{border:1px solid var(--line);background:#fff}
+  .btn.ghost:hover{border-color:#cbd5e1;transform:translateY(-2px)}
+
+  /* terminal */
+  .term{background:var(--term);color:var(--term-ink);border-radius:var(--radius);box-shadow:0 30px 60px -20px rgba(15,23,42,.45);overflow:hidden;font-size:.84rem}
+  .term-bar{display:flex;gap:7px;padding:12px 14px;background:#111a2e}
+  .term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .term-body{padding:18px 18px 22px;min-height:250px;white-space:pre-wrap}
+  .term .p{color:#38bdf8}.term .ok{color:#4ade80}.term .dim{color:#64748b}
+  .cursor{display:inline-block;width:8px;height:15px;background:#38bdf8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* sections */
+  section{padding:84px 0}
+  section.soft{background:var(--bg-soft)}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.03em;margin:8px 0 12px}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:40px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .stat b{display:block;font-size:1.6rem;letter-spacing:-.02em}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:800px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(37,99,235,.35);border-color:#c7d7fe}
+  .card .tag{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .card h3{font-size:1.15rem;margin:8px 0 10px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:.95rem}
+  .card ul{margin:12px 0 0 18px;color:var(--muted);font-size:.92rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:.75rem;padding:4px 9px;border-radius:8px;background:var(--bg-soft);border:1px solid var(--line);color:#334155}
+  .card .go{position:absolute;top:22px;right:22px;font-size:.85rem;color:var(--muted);transition:color .2s,transform .2s}
+  .card:hover .go{color:var(--accent);transform:translate(2px,-2px)}
+  .card.feature{grid-column:1/-1;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;border-color:#1e293b}
+  .card.feature p,.card.feature ul{color:#94a3b8}
+  .card.feature .chip{background:#1e293b;border-color:#334155;color:#cbd5e1}
+  .card.feature .tag{color:#38bdf8}
+  .arch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:"JetBrains Mono",monospace;font-size:.78rem}
+  .arch b{padding:6px 10px;border-radius:8px;background:#0b1220;border:1px solid #334155;color:#e2e8f0;font-weight:500}
+  .arch em{color:#38bdf8;font-style:normal}
+
+  /* timeline */
+  .timeline{position:relative;margin-left:8px;padding-left:32px;border-left:2px solid var(--line)}
+  .job{position:relative;padding-bottom:40px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-41px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .job .when{font-size:.85rem;color:var(--muted);font-weight:600}
+  .job h3{font-size:1.15rem;margin:4px 0 2px}
+  .job .co{color:var(--accent);font-weight:600;font-size:.95rem}
+  .job ul{margin:12px 0 0 18px;color:var(--muted)}
+  .job li{margin-bottom:4px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.skills{grid-template-columns:1fr}}
+  .skill{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .skill h3{font-size:1rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .skill h3 i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#eff6ff;font-size:.95rem}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact .sub{margin:0 auto 32px}
+  .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+  footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .stagger>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .stagger.in>*{opacity:1;transform:none}
+  .stagger.in>*:nth-child(2){transition-delay:.08s}.stagger.in>*:nth-child(3){transition-delay:.16s}
+  .stagger.in>*:nth-child(4){transition-delay:.24s}.stagger.in>*:nth-child(5){transition-delay:.32s}
+  .stagger.in>*:nth-child(6){transition-delay:.4s}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.stagger>*{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap">
+    <a href="#" class="logo">uday<span>p</span>.com</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span>Open to DevOps &amp; Cloud Engineer roles</span>
+      <h1>Hi, I'm Uday.<br>I build <span class="grad">reliable delivery</span> for software teams.</h1>
+      <p class="lead">DevOps &amp; Cloud Engineer with 4+ years across systems engineering, CI/CD, Linux, and SQL Server operations at JAMIX INC. I automate builds and deployments, codify infrastructure, and keep production stable.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects →</a>
+        <a class="btn ghost" href="https://github.com/udayprasadswarna" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/uday-prasad-swarna-4736881b9" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="term reveal" aria-hidden="true">
+      <div class="term-bar"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+      <div class="term-body mono" id="term"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats stagger">
+      <div class="stat"><b>4+ yrs</b><span>Systems, CI/CD &amp; database ops</span></div>
+      <div class="stat"><b>IaC</b><span>Terraform on AWS</span></div>
+      <div class="stat"><b>CI/CD</b><span>Jenkins · GitHub Actions · Azure DevOps</span></div>
+      <div class="stat"><b>Ops</b><span>Linux · Splunk · SQL Server</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="soft">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Selected work</div>
+      <h2>Projects</h2>
+      <p class="sub">Hands-on builds across cloud infrastructure, pipelines, and production reliability.</p>
+    </div>
+    <div class="cards stagger">
+      <article class="card feature">
+        <a class="go" href="https://github.com/udayprasadswarna" target="_blank" rel="noopener">↗</a>
+        <div class="tag">Cloud · Infrastructure as Code</div>
+        <h3>udayp.com: this site, fully automated on AWS</h3>
+        <p>Designed and provisioned the hosting for this site end to end with Terraform. It's serverless, encrypted, and deploys on every push with no stored cloud credentials.</p>
+        <ul>
+          <li>Private S3 origin behind CloudFront using Origin Access Control; HTTPS via ACM with DNS validation in Route 53</li>
+          <li>GitHub Actions deploys through short-lived OIDC credentials and a least-privilege IAM role</li>
+          <li>CloudFront Function for www→apex redirects and clean URLs; HSTS and security headers</li>
+          <li>Terraform fmt/validate and tfsec security scanning on every infra change</li>
+        </ul>
+        <div class="arch">
+          <b>git push</b><em>→</em><b>GitHub Actions</b><em>→ OIDC →</em><b>IAM role</b><em>→</em><b>S3</b><em>←</em><b>CloudFront + ACM</b><em>←</em><b>Route 53</b>
+        </div>
+        <div class="chips"><span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">CloudFront</span><span class="chip">S3</span><span class="chip">Route 53</span><span class="chip">IAM / OIDC</span><span class="chip">GitHub Actions</span><span class="chip">tfsec</span></div>
+      </article>
+
+      <article class="card">
+        <a class="go" href="https://github.com/udayprasadswarna/project1" target="_blank" rel="noopener">↗</a>
+        <div class="tag">CI pipeline</div>
+        <h3>Spring Boot CI on Azure DevOps</h3>
+        <p>A YAML build pipeline for a Java 17 / Spring Boot web app. It triggers on every commit to main, builds and tests with Maven, publishes JUnit results, and stores versioned build artifacts.</p>
+        <div class="chips"><span class="chip">Azure Pipelines</span><span class="chip">YAML</span><span class="chip">Maven</span><span class="chip">Java 17</span><span class="chip">JUnit</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tag">Release engineering</div>
+        <h3>CI/CD &amp; environment reliability at JAMIX</h3>
+        <p>Supported Jenkins and Git delivery workflows, kept environments release-ready, and resolved issues faster by digging into logs and system behavior with Splunk on Linux.</p>
+        <div class="chips"><span class="chip">Jenkins</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Splunk</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tag">Database operations</div>
+        <h3>SQL Server performance &amp; resilience</h3>
+        <p>Improved query performance through execution-plan analysis and indexing strategy, and ran backup, restore, and maintenance practices that keep production data recoverable.</p>
+        <div class="chips"><span class="chip">SQL Server</span><span class="chip">T-SQL</span><span class="chip">Backup/Restore</span><span class="chip">Indexing</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tag">Quality automation</div>
+        <h3>Automated test gates for releases</h3>
+        <p>Built reusable UI and API test suites (Selenium, Playwright, Rest Assured) for regression and smoke coverage, helping catch issues before release.</p>
+        <div class="chips"><span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">Rest Assured</span><span class="chip">TestNG</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've worked</h2>
+      <p class="sub">Currently at JAMIX INC, working across infrastructure, databases, and release quality.</p>
+    </div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="when">2024 – Present</div>
+        <h3>SQL Database Administrator &amp; QA</h3>
+        <div class="co">JAMIX INC</div>
+        <ul>
+          <li>Administer SQL Server environments supporting production applications</li>
+          <li>Analyze execution plans and tune queries and indexes for performance</li>
+          <li>Own backup, restore, and maintenance routines for data resilience</li>
+          <li>Validate application and backend data with SQL and stored procedures</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="when">2022 – 2024</div>
+        <h3>System Engineer &amp; QA</h3>
+        <div class="co">JAMIX INC</div>
+        <ul>
+          <li>Implemented and supported CI/CD workflows with Jenkins and Git</li>
+          <li>Troubleshot environments and production issues through log and system analysis (Linux, Splunk)</li>
+          <li>Kept test and release environments ready, supporting stable release cycles</li>
+          <li>Contributed to operational continuity across deployments</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="soft">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Toolbox</div>
+      <h2>Skills</h2>
+      <p class="sub">The tools I use to build, ship, and run software.</p>
+    </div>
+    <div class="skills stagger">
+      <div class="skill"><h3><i>☁️</i>Cloud</h3><div class="chips"><span class="chip">AWS S3</span><span class="chip">CloudFront</span><span class="chip">Route 53</span><span class="chip">IAM</span><span class="chip">ACM</span><span class="chip">Azure DevOps</span></div></div>
+      <div class="skill"><h3><i>🧱</i>Infrastructure as Code</h3><div class="chips"><span class="chip">Terraform</span><span class="chip">tfsec</span></div></div>
+      <div class="skill"><h3><i>🔁</i>CI/CD</h3><div class="chips"><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">Azure Pipelines</span><span class="chip">Maven</span><span class="chip">Git</span></div></div>
+      <div class="skill"><h3><i>🐧</i>Systems &amp; Observability</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Bash</span><span class="chip">Splunk</span><span class="chip">Log analysis</span></div></div>
+      <div class="skill"><h3><i>🗄️</i>Databases</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">T-SQL</span><span class="chip">Performance tuning</span><span class="chip">Backup/Restore</span></div></div>
+      <div class="skill"><h3><i>✅</i>Testing &amp; Quality</h3><div class="chips"><span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">Cypress</span><span class="chip">Postman</span><span class="chip">Rest Assured</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's build something reliable.</h2>
+    <p class="sub">Open to DevOps, Cloud, and Platform Engineering roles. The fastest way to reach me is email.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:udayprasadswarna21@gmail.com">✉ udayprasadswarna21@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/uday-prasad-swarna-4736881b9" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/udayprasadswarna" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Uday Prasad Swarna</span>
+    <span class="mono">Served from S3 + CloudFront · deployed by GitHub Actions</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // header border on scroll
+  const hdr = document.getElementById('top');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal,.stagger').forEach(el => io.observe(el));
+
+  // typing terminal
+  const lines = [
+    ['p','$ ','terraform apply -auto-approve'],
+    ['dim','','aws_s3_bucket.site: Creating...'],
+    ['dim','','aws_cloudfront_distribution.site: Creating...'],
+    ['ok','','Apply complete! Resources: 18 added.'],
+    ['p','$ ','git push origin main'],
+    ['dim','','GitHub Actions: deploy-site ▸ running'],
+    ['ok','','✓ synced to S3  ✓ cache invalidated'],
+    ['p','$ ','curl -sI https://udayp.com | head -1'],
+    ['ok','','HTTP/2 200'],
+  ];
+  const term = document.getElementById('term');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function render(upTo, partial){
+    term.innerHTML = lines.slice(0, upTo).map(([c,pre,t]) =>
+      `<div><span class="${pre ? 'p' : c}">${pre}</span>${pre ? t : `<span class="${c}">${t}</span>`}</div>`).join('')
+      + (partial !== undefined ? `<div><span class="p">$ </span>${partial}<span class="cursor"></span></div>` : '<span class="cursor"></span>');
+  }
+  if (reduce) { render(lines.length); }
+  else {
+    let i = 0;
+    (function next(){
+      if (i >= lines.length) { render(lines.length); setTimeout(() => { i = 0; next(); }, 5000); return; }
+      const [c, pre, t] = lines[i];
+      if (pre) {
+        let k = 0;
+        (function type(){
+          render(i, t.slice(0, k));
+          if (k++ < t.length) setTimeout(type, 38 + Math.random()*40);
+          else { i++; setTimeout(next, 350); }
+        })();
+      } else { i++; render(i); setTimeout(next, 420); }
+    })();
+  }
+</script>
+</body>
+</html>
